@@ -1,38 +1,48 @@
 ---
 branch: 04-publish-rules
-student: ""
-group: ""
-date: ""
-mode: ""
+student: work.amiryunuh@gmail.com
+status: completed
 ---
 
 # Progress: 04-publish-rules
 
-## Branch 04-publish-rules
-### Checkpoint 1: Where Do Business Rules Live?
-- Answered model correctly:
-- Explained why:
+## Student Progress
 
-### Checkpoint 2: Test-First Meaning
-- Understood fail-first:
+### Amir (work.amiryunuh@gmail.com)
 
-### Checkpoint 3: changed? vs published_changed?
-- Explained difference:
-- Understood combined logic:
+**Checkpoint 1 (Green): Where Do Business Rules Live?**
+- [x] Pass
+- Answer: Model (validations, not controller)
+- Explained: "Rules enforced everywhere, not just UI"
+- Notes: Understood the principle "business logic belongs in the model" correctly.
 
-### Challenge: Write Test
-- Completed without hints:
-- Hints used:
-- Time:
-- Test passes:
+**Checkpoint 2 (Yellow): Test-First Meaning**
+- [x] Pass
+- Understood: Write failing test first, then code to make it pass
+- Notes: Got the red-green-refactor cycle immediately.
 
-### Interaction Log
+**Checkpoint 3 (Red): changed? vs published_changed?**
+- [x] Pass (with explanation needed)
+- Initial confusion: "published change again I didnt follow", "wdf"
+- Clarification needed: Concrete example — "You edit title of published post"
+  - published? = true
+  - changed? = true
+  - published_changed? = false
+  - Result: BLOCK edit
+- Final understanding: Prevents editing published posts but allows publishing drafts
+- Notes: Complex logic, needed concrete walkthrough but understood after example.
 
-### Branch Summary
-- started:
-- finished:
-- completed:
-- total_questions:
-- independence_score:
-- understanding_score:
-- curiosity_score:
+**Challenge: Write Test**
+- [x] Completed
+- Test: "draft post can be edited, published post cannot"
+- Hints: None needed (test was provided in guide)
+- Test passes: Yes
+
+**Branch Summary**
+- [x] Post model: validates :published, presence validations
+- [x] Post model: cannot_edit_once_published validation with `changed? && !published_changed?` logic
+- [x] Tests written for draft/published behavior
+- [x] All 3 checkpoints passed (CP3 with explanation)
+- Status: Completed
+- Independence: 80% — struggled with the triple-condition logic but got there
+- Understanding: Strong once concrete example was provided
